@@ -2,6 +2,18 @@
 
 A pure-PHP database backup, atomic staging-table restore, oldest-first retention manager, and automatic cron backup plugin for self-hosted [YOURLS](https://yourls.org/) instances. Works out of the box on Docker, VPS, bare metal, and shared hosting with no `mysqldump` binary or `exec()` permissions required.
 
+## Disclaimer ("As-Is" / No Liability)
+
+**THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.**
+
+Database backup and restore operations inherently carry the risk of data loss, database corruption, schema mismatches, or service interruption. By installing or using this plugin, you acknowledge and agree that:
+
+* **You assume all risk** for backing up, migrating, or restoring your YOURLS database.
+* **The author(s) and contributor(s) accept no responsibility or liability** for any data loss, corrupted tables, overwritten records, failed restores, security exposure of backup files, or downtime resulting from the use or misuse of this plugin.
+* **Always verify your backups** and maintain independent off-site copies before performing any restore, upgrade, or server migration.
+
+See [LICENSE](LICENSE) for full MIT license terms.
+
 ## Features
 
 * **Pure-PHP PDO Engine:** Streams `SHOW CREATE TABLE` schemas and chunked `INSERT` batches through YOURLS's native `yourls_get_db()` PDO connection—compatible with Docker containers and shared hosting where CLI binaries are unavailable.
